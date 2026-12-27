@@ -71,7 +71,13 @@ main { width: min(1080px, calc(100% - 48px)); margin: 0 auto; text-align: center
 	gap: 34px;
 	padding: 60px 0 50px;
 }
-.hero-backdrop { position: absolute; inset: 0; }
+.hero-3d {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	image-rendering: pixelated;
+}
 /* Slow-spinning expressive shapes drifting over the dithered backdrop. */
 .float-shape { position: absolute; opacity: .45; animation: fade-in 1s ease 1.1s backwards; }
 .float-shape:hover { opacity: 1; }
