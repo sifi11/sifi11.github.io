@@ -1,36 +1,26 @@
-:root {
-	--ink: #f0f2eb;
-	--muted: #929b95;
-	--paper: #111312;
-	--line: #2b302d;
-	--lime: #c9ef54;
-	--coral: #ff725e;
-	--blue: #83b8f2;
-	--mono: "DM Mono", monospace;
-	--sans: "Manrope", sans-serif;
-	--ease: cubic-bezier(.22, .61, .21, 1);
-}
+/* Dither theme — built on the Dither design system (github.com/sifi11/dither-design).
+   Colours, type, radii and springs come from dither-tokens.css, generated from
+   dither-design's tokens/dither.tokens.json. Flat: no shadows, no gradients, no
+   ripples — depth is one surface step plus a 1px hairline. */
 
 * { box-sizing: border-box; }
 html {
 	scroll-behavior: smooth;
-	-webkit-text-size-adjust: 100%; /* stop mobile browsers inflating text (breaks card heights) */
+	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
 }
 body {
 	margin: 0;
-	color: var(--ink);
-	font-family: var(--sans);
 	min-height: 100vh;
-	background:
-		radial-gradient(1100px 620px at 50% -12%, rgba(201, 239, 84, .07), transparent 62%),
-		radial-gradient(900px 520px at 50% 110%, rgba(255, 114, 94, .05), transparent 60%),
-		var(--paper);
+	background: var(--dt-bg);
+	color: var(--dt-text);
+	font: var(--dt-type-body);
+	line-height: 1.7;
 }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
-:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--dt-accent); outline-offset: 3px; border-radius: var(--dt-radius-xs); }
 
 /* ---------- Header ---------- */
 .site-header {
@@ -42,174 +32,222 @@ ul { list-style: none; }
 	justify-content: center;
 	gap: 26px;
 	padding: 20px 24px;
-	background: rgba(17, 19, 18, .78);
-	backdrop-filter: blur(10px);
-	-webkit-backdrop-filter: blur(10px);
-	border-bottom: 1px solid var(--line);
-	animation: fade-in .8s var(--ease) backwards;
+	background: var(--dt-bg);
+	animation: fade-in var(--dt-spring-snappy-ms) var(--dt-spring-snappy) backwards;
 }
-.brand { font-size: 1.05rem; font-weight: 800; letter-spacing: -.07em; transition: color .25s ease; }
-.brand:hover { color: var(--coral); }
+.header-fade { position: absolute; left: 0; right: 0; top: 100%; }
+.brand { font: var(--dt-type-title); letter-spacing: var(--dt-type-title-tracking); color: var(--dt-text); transition: color var(--dt-state-release-ms) ease; }
+.brand:hover { color: var(--dt-accent); }
 .site-header > a:not(.brand) {
-	padding: 9px 15px;
-	border: 1px solid var(--line);
-	border-radius: 999px;
-	font: .66rem var(--mono);
+	display: inline-flex;
+	align-items: center;
+	height: var(--dt-size-chip);
+	padding: 0 16px;
+	border: 1px solid var(--dt-hairline-strong);
+	border-radius: var(--dt-radius-full);
+	font: var(--dt-type-overline);
+	letter-spacing: var(--dt-type-overline-tracking);
 	text-transform: uppercase;
-	letter-spacing: .08em;
-	transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s var(--ease);
+	color: var(--dt-text-secondary);
+	transition: background var(--dt-state-release-ms) ease, color var(--dt-state-release-ms) ease, transform var(--dt-spring-snappy-ms) var(--dt-spring-snappy);
 }
-.site-header > a:not(.brand):hover { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: translateY(-2px); }
+.site-header > a:not(.brand):hover { background: var(--dt-accent-wash); color: var(--dt-accent); transform: translateY(-2px); }
 
 /* ---------- Page shell — everything centered ---------- */
 main { width: min(1080px, calc(100% - 48px)); margin: 0 auto; text-align: center; }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero — a dithered panel ---------- */
 .hero {
+	position: relative;
+	overflow: hidden;
 	min-height: calc(100svh - 68px);
+	border-radius: var(--dt-radius-xl);
+	box-shadow: inset 0 0 0 1px var(--dt-hairline-strong);
+	margin: 12px 0 0;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 46px;
+	gap: 34px;
 	padding: 60px 0 50px;
-	animation: fade-in .8s var(--ease) .05s backwards;
+}
+.hero-3d {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	image-rendering: pixelated;
+}
+.hero-inner {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 30px;
+	padding: 0 24px;
+	animation: fade-up var(--dt-spring-snappy-ms) var(--dt-spring-snappy) .05s backwards;
 }
 .hero-kicker {
-	color: var(--muted);
-	font: .68rem var(--mono);
+	color: var(--dt-text-tertiary);
+	font: var(--dt-type-overline);
+	letter-spacing: var(--dt-type-overline-tracking);
 	text-transform: uppercase;
-	letter-spacing: .18em;
-	animation: fade-up .7s var(--ease) .15s backwards;
 }
+/* The name rises letter by letter on a springy easing. */
 .hero h1 {
-	font-size: clamp(3.2rem, 11vw, 8.6rem);
-	line-height: .95;
-	letter-spacing: -.07em;
-	font-weight: 700;
-	animation: fade-up .8s var(--ease) .3s backwards;
+	font: 700 clamp(3.2rem, 11vw, 8.6rem)/0.98 var(--dt-font-sans);
+	letter-spacing: -0.05em;
 }
-h1 em, .about-quote em { color: var(--coral); font-style: normal; }
-.hero h1 em { display: inline-block; animation: bob 4.5s ease-in-out 2s infinite; }
-.hero-bottom { display: flex; flex-direction: column; align-items: center; gap: 26px; animation: fade-up .8s var(--ease) .5s backwards; }
-.intro { max-width: 560px; color: var(--muted); font-size: 1.05rem; line-height: 1.75; }
+.hero h1 .ltr { display: inline-block; white-space: pre; animation: fade-up var(--dt-spring-springy-ms) var(--dt-spring-springy) backwards; animation-delay: calc(140ms + var(--i) * 36ms); }
+h1 em, .about-quote em { color: var(--dt-accent); font-style: normal; }
+.hero-bottom { display: flex; flex-direction: column; align-items: center; gap: 26px; animation: fade-up var(--dt-spring-snappy-ms) var(--dt-spring-snappy) .5s backwards; }
+.intro { max-width: 560px; color: var(--dt-text-secondary); font-size: 1.05rem; }
 .intro a, .site-footer a {
-	color: var(--ink);
-	background: linear-gradient(var(--coral), var(--coral)) left bottom / 0% 1px no-repeat;
-	transition: background-size .35s var(--ease);
+	color: var(--dt-accent);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	transition: color var(--dt-state-release-ms) ease;
 }
-.intro a:hover, .site-footer a:hover { background-size: 100% 1px; color: var(--coral); }
+.intro a:hover, .site-footer a:hover { color: var(--dt-text); }
 
-/* ---------- Buttons ("circles") ---------- */
+/* ---------- Buttons ---------- */
 .circle-link { display: inline-flex; }
 .circle {
 	display: inline-flex;
 	align-items: center;
-	padding: 13px 24px;
-	border: 1px solid var(--ink);
-	border-radius: 999px;
-	font-size: 1.05rem;
+	height: var(--dt-size-button);
+	padding: 0 28px;
+	border-radius: var(--dt-radius-full);
+	font: var(--dt-type-button);
 	line-height: 1;
 	white-space: nowrap;
-	transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s var(--ease);
-	animation: fade-up .8s var(--ease) .65s backwards;
+	transition: transform var(--dt-spring-snappy-ms) var(--dt-spring-snappy), background var(--dt-state-release-ms) ease, color var(--dt-state-release-ms) ease;
+	animation: fade-up var(--dt-spring-snappy-ms) var(--dt-spring-snappy) .65s backwards;
 }
-/* Float the wrapper, not the button itself: a running transform animation on
-   .circle would override the :hover/:active transforms and they'd never apply. */
-.hero .circle-link { animation: float 6s ease-in-out 1.8s infinite; }
-.circle-link:hover .circle { background: var(--ink); color: var(--paper); transform: translateY(-4px) scale(1.04); }
-.circle-link:active .circle { transform: translateY(0) scale(.97); }
+/* The hero CTA is the one filled-accent element on the page; the GitHub pill
+   below is a quiet outlined one. */
+.hero .circle { background: var(--dt-accent); color: var(--dt-on-accent); }
+.hero .circle:hover { transform: translateY(-3px) scale(1.03); }
+.hero .circle:active, .circle:active { transform: scale(var(--dt-press-scale-button)); }
+.contact .circle { border: 1px solid var(--dt-hairline-strong); color: var(--dt-text); height: var(--dt-size-chip); padding: 0 20px; }
+.contact .circle:hover { background: var(--dt-accent-wash); color: var(--dt-accent); }
+/* The GitHub pill is a round icon button with the octocat mark. */
+.circle-icon {
+	width: var(--dt-size-button);
+	height: var(--dt-size-button);
+	padding: 0;
+	justify-content: center;
+}
+.circle-icon svg { display: block; }
 
 /* ---------- Sections ---------- */
-.work { padding: 125px 0 130px; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+.work { padding: 125px 0 130px; border-top: 1px solid var(--dt-hairline); scroll-margin-top: 90px; }
 .section-heading { margin-bottom: 72px; }
 .section-eyebrow {
+	display: block;
 	margin-bottom: 16px;
-	color: var(--muted);
-	font: .68rem var(--mono);
+	color: var(--dt-text-tertiary);
+	font: var(--dt-type-overline);
+	letter-spacing: var(--dt-type-overline-tracking);
 	text-transform: uppercase;
-	letter-spacing: .18em;
 }
-h2 { font-size: clamp(2rem, 5.5vw, 4.4rem); line-height: 1.02; letter-spacing: -.06em; font-weight: 700; }
+h2 {
+	font: 700 clamp(2rem, 5vw, 3.4rem)/1.02 var(--dt-font-sans);
+	letter-spacing: -0.04em;
+}
 
 /* ---------- Project cards ---------- */
 .project-list {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-	gap: 20px;
+	gap: 16px;
 	max-width: 980px;
 	margin: 0 auto;
 }
 .project-item {
-	border: 1px solid var(--line);
-	border-radius: 20px;
+	border-radius: var(--dt-radius-xl);
 	padding: 36px 28px;
-	background: rgba(240, 242, 235, .02);
+	background: var(--dt-raised);
+	box-shadow: inset 0 0 0 1px var(--dt-hairline-strong);
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	gap: 16px;
 	position: relative;
-	transition: transform .45s var(--ease), border-color .3s ease, box-shadow .4s ease, background .3s ease;
+	transition: transform var(--dt-spring-snappy-ms) var(--dt-spring-snappy), background var(--dt-state-release-ms) ease;
 }
 /* Invisible overlay so the whole card is clickable without wrapping the
-   content in a single <a> — nested author links stay valid HTML and the
-   description <p> can never break out of the card. */
+   content in a single <a>. */
 .card-link {
 	position: absolute;
 	inset: 0;
 	z-index: 1;
 	border-radius: inherit;
 }
-.tag {
-	display: inline-block;
-	padding: 5px 13px;
-	border: 1px solid var(--line);
-	border-radius: 999px;
-	color: var(--muted);
-	font: .62rem var(--mono);
-	text-transform: uppercase;
-	letter-spacing: .12em;
-	transition: transform .3s var(--ease);
+.project-item dt-reveal {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	width: 100%;
 }
-.project-lime .tag { color: var(--lime); border-color: var(--lime); }
-.project-coral .tag { color: var(--coral); border-color: var(--coral); }
-.project-blue .tag { color: var(--blue); border-color: var(--blue); }
-.project-item h3 { font-size: 1.35rem; letter-spacing: -.04em; transition: color .3s ease, transform .45s var(--ease); }
-.project-item p { max-width: 42ch; color: var(--muted); font-size: .95rem; line-height: 1.7; }
+.tag {
+	display: inline-flex;
+	align-items: center;
+	height: var(--dt-size-chip);
+	padding: 0 14px;
+	border-radius: var(--dt-radius-full);
+	background: var(--dt-accent-wash);
+	color: var(--dt-accent);
+	font: var(--dt-type-overline);
+	letter-spacing: var(--dt-type-overline-tracking);
+	text-transform: uppercase;
+	transition: transform var(--dt-spring-springy-ms) var(--dt-spring-springy);
+}
+.project-item h3 {
+	font: var(--dt-type-headline);
+	letter-spacing: var(--dt-type-headline-tracking);
+	transition: color var(--dt-state-release-ms) ease, transform var(--dt-spring-snappy-ms) var(--dt-spring-snappy);
+}
+.project-item p { max-width: 42ch; color: var(--dt-text-secondary); font: var(--dt-type-small); font-size: .95rem; line-height: 1.7; }
 /* Author mentions inside the description must sit above the card overlay
    (.card-link) to remain clickable. */
-.project-item p a { position: relative; z-index: 2; transition: color .25s ease; }
-.project-lime p a:hover { color: var(--lime); }
-.project-coral p a:hover { color: var(--coral); }
-.project-blue p a:hover { color: var(--blue); }
-.project-lime:hover { border-color: var(--lime); box-shadow: 0 26px 70px -32px rgba(201, 239, 84, .55); }
-.project-coral:hover { border-color: var(--coral); box-shadow: 0 26px 70px -32px rgba(255, 114, 94, .55); }
-.project-blue:hover { border-color: var(--blue); box-shadow: 0 26px 70px -32px rgba(131, 184, 242, .55); }
-.project-item:hover { transform: translateY(-8px); background: rgba(240, 242, 235, .04); }
-.project-item:hover .tag { transform: scale(1.08); }
-.project-item:hover h3 { transform: translateY(-2px); }
-.project-lime:hover h3 { color: var(--lime); }
-.project-coral:hover h3 { color: var(--coral); }
-.project-blue:hover h3 { color: var(--blue); }
+.project-item p a { position: relative; z-index: 2; transition: color var(--dt-state-release-ms) ease; }
+.project-item p a:hover { color: var(--dt-accent); }
+/* A quiet expressive shape in each corner that squares off on hover. */
+.card-shape {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	opacity: .5;
+	transition: transform var(--dt-spring-springy-ms) var(--dt-spring-springy), opacity var(--dt-state-release-ms) ease;
+}
+.project-item:hover .card-shape { transform: rotate(90deg) scale(1.2); opacity: 1; }
+.project-item:hover { transform: translateY(-6px); background: var(--dt-surface); }
+.project-item:hover .tag { transform: scale(1.06); }
+.project-item:hover h3 { transform: translateY(-2px); color: var(--dt-accent); }
 
 /* ---------- About ---------- */
-.about { padding: 120px 0; border-top: 1px solid var(--line); }
-.about-copy { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 1.12rem; line-height: 1.85; }
-.about-quote { margin: 18px 0 0; color: var(--muted); font-size: 1rem; }
+.about { padding: 120px 0; border-top: 1px solid var(--dt-hairline); }
+.about-copy { max-width: 640px; margin: 0 auto; color: var(--dt-text-secondary); font-size: 1.12rem; line-height: 1.85; }
+.about-quote { margin: 18px 0 0; color: var(--dt-text-tertiary); font-size: 1rem; }
 
 /* ---------- Contact ---------- */
-.contact { padding: 120px 0 130px; border-top: 1px solid var(--line); }
-.contact-copy { margin-bottom: 22px; color: var(--muted); }
+.contact { padding: 120px 0 130px; border-top: 1px solid var(--dt-hairline); }
+.contact-copy { margin-bottom: 22px; color: var(--dt-text-secondary); }
 .contact-link {
 	display: inline-block;
 	padding-bottom: 8px;
-	font-size: clamp(1.25rem, 2.8vw, 2.4rem);
-	letter-spacing: -.05em;
-	background: linear-gradient(var(--coral), var(--coral)) left bottom / 0% 2px no-repeat;
-	transition: background-size .45s var(--ease), color .3s ease;
+	font: 600 clamp(1.25rem, 2.8vw, 2.4rem)/1.2 var(--dt-font-sans);
+	letter-spacing: -0.03em;
+	color: var(--dt-accent);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 6px;
+	transition: color var(--dt-state-release-ms) ease;
 }
-.contact-link:hover { background-size: 100% 2px; color: var(--coral); }
+.contact-link:hover { color: var(--dt-text); }
 .contact-links { margin-top: 44px; }
 
 /* ---------- Footer ---------- */
@@ -221,22 +259,11 @@ h2 { font-size: clamp(2rem, 5.5vw, 4.4rem); line-height: 1.02; letter-spacing: -
 	flex-wrap: wrap;
 	padding: 24px 24px 28px;
 	margin-top: 40px;
-	border-top: 1px solid var(--line);
-	color: var(--muted);
-	font: .64rem var(--mono);
+	border-top: 1px solid var(--dt-hairline);
+	color: var(--dt-text-tertiary);
+	font: var(--dt-type-overline);
+	letter-spacing: var(--dt-type-overline-tracking);
 	text-transform: uppercase;
-	letter-spacing: .06em;
-}
-.footer a { color: var(--ink); }
-
-/* ---------- Scroll reveal (classes added by script.js) ---------- */
-/* Reveal uses an animation, not a transition, so it never replaces the
-   elements' own transition declarations — hover lift, tag pop and card glow
-   keep their intended timing after the entrance animation has run. */
-.reveal { opacity: 0; }
-.reveal.is-visible {
-	opacity: 1;
-	animation: reveal-up .7s var(--ease) var(--delay, 0s) backwards;
 }
 
 /* ---------- Keyframes ---------- */
@@ -248,18 +275,6 @@ h2 { font-size: clamp(2rem, 5.5vw, 4.4rem); line-height: 1.02; letter-spacing: -
 	from { opacity: 0; }
 	to { opacity: 1; }
 }
-@keyframes float {
-	0%, 100% { transform: translateY(0); }
-	50% { transform: translateY(-7px); }
-}
-@keyframes reveal-up {
-	from { opacity: 0; transform: translateY(30px); }
-	to { opacity: 1; transform: none; }
-}
-@keyframes bob {
-	0%, 100% { transform: translateY(0) rotate(0deg); }
-	50% { transform: translateY(-8px) rotate(7deg); }
-}
 
 /* ---------- Small screens ---------- */
 @media (max-width: 700px) {
@@ -267,10 +282,10 @@ h2 { font-size: clamp(2rem, 5.5vw, 4.4rem); line-height: 1.02; letter-spacing: -
 	.site-header { gap: 16px; }
 	.hero { min-height: calc(100svh - 60px); gap: 34px; padding: 50px 0 40px; }
 	.intro { font-size: .95rem; }
-	.circle { font-size: .95rem; padding: 11px 18px; }
+	.circle { font-size: .95rem; padding: 0 20px; }
 	.work { padding: 90px 0 95px; }
 	.section-heading { margin-bottom: 50px; }
-	.project-list { grid-template-columns: 1fr; gap: 14px; }
+	.project-list { grid-template-columns: 1fr; gap: 12px; }
 	.project-item { padding: 30px 22px; }
 	.about { padding: 90px 0; }
 	.about-copy { font-size: 1rem; }
@@ -286,5 +301,6 @@ h2 { font-size: clamp(2rem, 5.5vw, 4.4rem); line-height: 1.02; letter-spacing: -
 		transition-duration: .01ms !important;
 	}
 	.reveal, .reveal.is-visible { opacity: 1; animation: none; }
+	.hero-inner { opacity: 1; }
 	html { scroll-behavior: auto; }
 }
