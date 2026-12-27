@@ -4,38 +4,48 @@ if (year) {
 	year.textContent = new Date().getFullYear();
 }
 
-// Scroll-reveal animations: sections and cards fade/slide in as you scroll,
-// with siblings (e.g. project cards) staggering in one by one.
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const targets = document.querySelectorAll(
-	".section-heading, .project-item, .about-copy, .about-quote, .contact-copy, .contact-link, .contact-links"
-);
+// Bayer-ordered reveals: every <dt-reveal> develops its content in the dither
+// matrix's sequence as it scrolls into view, with siblings staggering in one
+// after another. The Dither elements handle reduced motion and dither=0
+// themselves; here we only decide when to play.
+const reveals = [...document.querySelectorAll("dt-reveal")];
 
 if (!("IntersectionObserver" in window)) {
-	targets.forEach((el) => el.classList.add("is-visible"));
-} else if (reduceMotion) {
-	// Reduced motion: show everything immediately, no animation.
+	// Content is visible by default; nothing to orchestrate.
+} else if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+	// Show everything immediately, no development animation.
 } else {
+	// Pre-hide anything still below the fold so it can't flash before it
+	// develops; play() manages opacity from there.
+	for (const el of reveals) {
+		if (el.getBoundingClientRect().top > window.innerHeight) {
+			el.style.opacity = "0";
+		}
+	}
+
 	const groups = new Map();
-
-	targets.forEach((el) => {
-		el.classList.add("reveal");
-		const index = groups.get(el.parentElement) ?? 0;
-		groups.set(el.parentElement, index + 1);
-		el.style.setProperty("--delay", `${Math.min(index * 90, 360)}ms`);
-	});
-
 	const observer = new IntersectionObserver(
 		(entries) => {
 			entries.forEach((entry) => {
-				if (entry.isIntersecting) {
-					entry.target.classList.add("is-visible");
-					observer.unobserve(entry.target);
-				}
+				if (!entry.isIntersecting) return;
+				const el = entry.target;
+				observer.unobserve(el);
+				// Siblings inside the same section develop one after another.
+				const section = el.closest("section");
+				const index = groups.get(section) ?? 0;
+				groups.set(section, index + 1);
+				setTimeout(() => el.play(), Math.min(index * 110, 440));
 			});
 		},
-		{ threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+		{ threshold: 0.2, rootMargin: "0px 0px -40px 0px" }
 	);
 
-	targets.forEach((el) => observer.observe(el));
+	reveals.forEach((el) => observer.observe(el));
+}
+
+// The hero record re-develops when you click it (develop() no-ops to a flat
+// draw under reduced motion, so this is safe for everyone).
+const disc = document.querySelector("#hero-disc");
+if (disc) {
+	disc.addEventListener("click", () => disc.develop());
 }

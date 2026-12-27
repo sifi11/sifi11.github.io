@@ -56,24 +56,45 @@ ul { list-style: none; }
 /* ---------- Page shell — everything centered ---------- */
 main { width: min(1080px, calc(100% - 48px)); margin: 0 auto; text-align: center; }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero — a dithered panel ---------- */
 .hero {
+	position: relative;
+	overflow: hidden;
 	min-height: calc(100svh - 68px);
+	border-radius: var(--dt-radius-xl);
+	box-shadow: inset 0 0 0 1px var(--dt-hairline-strong);
+	margin: 12px 0 0;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 46px;
+	gap: 34px;
 	padding: 60px 0 50px;
+}
+.hero-backdrop { position: absolute; inset: 0; }
+.hero-inner {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 30px;
+	padding: 0 24px;
 	animation: fade-up var(--dt-spring-snappy-ms) var(--dt-spring-snappy) .05s backwards;
 }
+#hero-disc {
+	cursor: pointer;
+	transition: transform var(--dt-spring-springy-ms) var(--dt-spring-springy);
+}
+#hero-disc:hover { transform: scale(1.04); }
+#hero-disc:active { transform: scale(.97); }
 .hero-kicker {
-	margin-bottom: 16px;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
 	color: var(--dt-text-tertiary);
 	font: var(--dt-type-overline);
 	letter-spacing: var(--dt-type-overline-tracking);
 	text-transform: uppercase;
-	animation: fade-up var(--dt-spring-snappy-ms) var(--dt-spring-snappy) .15s backwards;
 }
 .hero h1 {
 	font: 700 clamp(3.2rem, 11vw, 8.6rem)/0.98 var(--dt-font-sans);
@@ -158,6 +179,13 @@ h2 {
 	z-index: 1;
 	border-radius: inherit;
 }
+.project-item dt-reveal {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	width: 100%;
+}
 .tag {
 	display: inline-flex;
 	align-items: center;
@@ -219,16 +247,6 @@ h2 {
 	text-transform: uppercase;
 }
 
-/* ---------- Scroll reveal (classes added by script.js) ---------- */
-/* Reveal uses an animation, not a transition, so it never replaces the
-   elements' own transition declarations — hover lift, tag pop and card state
-   keep their intended timing after the entrance animation has run. */
-.reveal { opacity: 0; }
-.reveal.is-visible {
-	opacity: 1;
-	animation: reveal-up var(--dt-spring-snappy-ms) var(--dt-spring-snappy) var(--delay, 0s) backwards;
-}
-
 /* ---------- Keyframes ---------- */
 @keyframes fade-up {
 	from { opacity: 0; transform: translateY(26px); }
@@ -237,10 +255,6 @@ h2 {
 @keyframes fade-in {
 	from { opacity: 0; }
 	to { opacity: 1; }
-}
-@keyframes reveal-up {
-	from { opacity: 0; transform: translateY(30px); }
-	to { opacity: 1; transform: none; }
 }
 
 /* ---------- Small screens ---------- */
@@ -268,5 +282,6 @@ h2 {
 		transition-duration: .01ms !important;
 	}
 	.reveal, .reveal.is-visible { opacity: 1; animation: none; }
+	.hero-inner { opacity: 1; }
 	html { scroll-behavior: auto; }
 }
