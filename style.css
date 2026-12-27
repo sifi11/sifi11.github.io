@@ -139,8 +139,8 @@ h1 em, .about-quote em { color: var(--dt-accent); font-style: normal; }
 	padding: 0;
 	justify-content: center;
 }
-.contact .circle-icon { height: var(--dt-size-button); }
-.circle-icon svg { display: block; }
+.contact .circle.circle-icon { height: var(--dt-size-button); padding: 0; }
+.circle-icon svg { display: block; flex-shrink: 0; }
 
 /* ---------- Sections ---------- */
 .work { padding: 125px 0 130px; border-top: 1px solid var(--dt-hairline); scroll-margin-top: 90px; }
