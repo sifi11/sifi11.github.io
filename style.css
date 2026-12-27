@@ -139,6 +139,7 @@ h1 em, .about-quote em { color: var(--dt-accent); font-style: normal; }
 	padding: 0;
 	justify-content: center;
 }
+.contact .circle-icon { height: var(--dt-size-button); }
 .circle-icon svg { display: block; }
 
 /* ---------- Sections ---------- */
