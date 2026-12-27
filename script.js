@@ -41,11 +41,21 @@ if (!("IntersectionObserver" in window)) {
 	);
 
 	reveals.forEach((el) => observer.observe(el));
-}
 
-// The hero record re-develops when you click it (develop() no-ops to a flat
-// draw under reduced motion, so this is safe for everyone).
-const disc = document.querySelector("#hero-disc");
-if (disc) {
-	disc.addEventListener("click", () => disc.develop());
+	// The name rises letter by letter on the springy easing.
+	const h1 = document.querySelector(".hero h1");
+	if (h1) {
+		let i = 0;
+		for (const node of [...h1.childNodes]) {
+			const frag = document.createDocumentFragment();
+			for (const ch of node.textContent) {
+				const span = document.createElement("span");
+				span.className = "ltr";
+				span.style.setProperty("--i", i++);
+				span.textContent = ch;
+				frag.append(span);
+			}
+			node.replaceWith(frag);
+		}
+	}
 }

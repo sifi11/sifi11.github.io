@@ -33,9 +33,9 @@ ul { list-style: none; }
 	gap: 26px;
 	padding: 20px 24px;
 	background: var(--dt-bg);
-	border-bottom: 1px solid var(--dt-hairline);
 	animation: fade-in var(--dt-spring-snappy-ms) var(--dt-spring-snappy) backwards;
 }
+.header-fade { position: absolute; left: 0; right: 0; top: 100%; }
 .brand { font: var(--dt-type-title); letter-spacing: var(--dt-type-title-tracking); color: var(--dt-text); transition: color var(--dt-state-release-ms) ease; }
 .brand:hover { color: var(--dt-accent); }
 .site-header > a:not(.brand) {
@@ -72,6 +72,13 @@ main { width: min(1080px, calc(100% - 48px)); margin: 0 auto; text-align: center
 	padding: 60px 0 50px;
 }
 .hero-backdrop { position: absolute; inset: 0; }
+/* Slow-spinning expressive shapes drifting over the dithered backdrop. */
+.float-shape { position: absolute; opacity: .45; animation: fade-in 1s ease 1.1s backwards; }
+.float-shape:hover { opacity: 1; }
+.fs-1 { top: 9%; right: 7%; }
+.fs-2 { top: 17%; left: 8%; color: var(--dt-text-tertiary); }
+.fs-3 { bottom: 14%; right: 13%; color: var(--dt-text-tertiary); }
+.fs-4 { bottom: 24%; left: 10%; }
 .hero-inner {
 	position: relative;
 	display: flex;
@@ -81,26 +88,18 @@ main { width: min(1080px, calc(100% - 48px)); margin: 0 auto; text-align: center
 	padding: 0 24px;
 	animation: fade-up var(--dt-spring-snappy-ms) var(--dt-spring-snappy) .05s backwards;
 }
-#hero-disc {
-	cursor: pointer;
-	transition: transform var(--dt-spring-springy-ms) var(--dt-spring-springy);
-}
-#hero-disc:hover { transform: scale(1.04); }
-#hero-disc:active { transform: scale(.97); }
 .hero-kicker {
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
 	color: var(--dt-text-tertiary);
 	font: var(--dt-type-overline);
 	letter-spacing: var(--dt-type-overline-tracking);
 	text-transform: uppercase;
 }
+/* The name rises letter by letter on a springy easing. */
 .hero h1 {
 	font: 700 clamp(3.2rem, 11vw, 8.6rem)/0.98 var(--dt-font-sans);
 	letter-spacing: -0.05em;
-	animation: fade-up var(--dt-spring-snappy-ms) var(--dt-spring-snappy) .3s backwards;
 }
+.hero h1 .ltr { display: inline-block; white-space: pre; animation: fade-up var(--dt-spring-springy-ms) var(--dt-spring-springy) backwards; animation-delay: calc(140ms + var(--i) * 36ms); }
 h1 em, .about-quote em { color: var(--dt-accent); font-style: normal; }
 .hero-bottom { display: flex; flex-direction: column; align-items: center; gap: 26px; animation: fade-up var(--dt-spring-snappy-ms) var(--dt-spring-snappy) .5s backwards; }
 .intro { max-width: 560px; color: var(--dt-text-secondary); font-size: 1.05rem; }
@@ -205,12 +204,27 @@ h2 {
 	transition: color var(--dt-state-release-ms) ease, transform var(--dt-spring-snappy-ms) var(--dt-spring-snappy);
 }
 .project-item p { max-width: 42ch; color: var(--dt-text-secondary); font: var(--dt-type-small); font-size: .95rem; line-height: 1.7; }
+/* Author mentions inside the description must sit above the card overlay
+   (.card-link) to remain clickable. */
+.project-item p a { position: relative; z-index: 2; transition: color var(--dt-state-release-ms) ease; }
+.project-item p a:hover { color: var(--dt-accent); }
+/* A quiet expressive shape in each corner that squares off on hover. */
+.card-shape {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	opacity: .5;
+	transition: transform var(--dt-spring-springy-ms) var(--dt-spring-springy), opacity var(--dt-state-release-ms) ease;
+}
+.project-item:hover .card-shape { transform: rotate(90deg) scale(1.2); opacity: 1; }
 .project-item:hover { transform: translateY(-6px); background: var(--dt-surface); }
 .project-item:hover .tag { transform: scale(1.06); }
 .project-item:hover h3 { transform: translateY(-2px); color: var(--dt-accent); }
 
 /* ---------- About ---------- */
-.about { padding: 120px 0; border-top: 1px solid var(--dt-hairline); }
+.about { position: relative; overflow: hidden; padding: 120px 0; border-top: 1px solid var(--dt-hairline); }
+.fs-5 { top: 30px; left: 6%; }
+.fs-6 { bottom: 26px; right: 6%; color: var(--dt-text-tertiary); }
 .about-copy { max-width: 640px; margin: 0 auto; color: var(--dt-text-secondary); font-size: 1.12rem; line-height: 1.85; }
 .about-quote { margin: 18px 0 0; color: var(--dt-text-tertiary); font-size: 1rem; }
 
@@ -272,6 +286,8 @@ h2 {
 	.about-copy { font-size: 1rem; }
 	.contact { padding: 90px 0 100px; }
 	.site-footer { gap: 10px; }
+	.fs-2, .fs-3, .fs-4, .fs-6 { display: none; }
+	.float-shape { opacity: .35; }
 }
 
 /* ---------- Reduced motion ---------- */
